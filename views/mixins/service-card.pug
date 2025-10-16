@@ -1,0 +1,13 @@
+mixin service-card(service, index)
+    .col-md-6.col-lg-4
+        .service-card.fade-in
+            .service-image
+                i(class=`bi bi-${service.icon}`)
+                div= service.name.toUpperCase()
+            .service-content
+                h3= service.name.toUpperCase()
+                .service-price= service.price
+                ul.service-features
+                    each feature in service.features
+                        li= feature
+                a.btn.btn-primary(href="/record") Забронировать

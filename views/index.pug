@@ -1,0 +1,91 @@
+extends layout
+include mixins/review-car
+block content
+    section.hero-section
+        - const slides = [1,2,3,4]
+        each slide, index in slides
+            .hero-slide(class=index === 0 ? 'active' : '', style=`background-image: url('/img/IMG_062${slide + 2}.JPG')`)
+        .hero-content
+            .container.text-center
+                a.btn.btn-booking.rounded-pill(href="/record") Забронировать съёмку!
+        .slide-indicators
+            each _, index in slides
+                .slide-indicator(class=index === 0 ? 'active' : '', data-slide=index)
+    section.about-section
+        .container
+            .row.justify-content-center
+                .col-lg-10
+                    p.about-text
+                        | Photo Studio --- ваш идеальный кадр начинается здесь.
+                        | Войдите в наше светлое и современное пространство, где каждая деталь работает на ваш творческий замысел.
+    section#reviews.reviews-section
+        .container
+            h2.section-title Отзывы клиентов
+            .row
+                - const reviews = [{text: 'Прекрасная студия! Профессиональное оборудование и уютная атмосфера. Фотографии получились просто волшебные. Обязательно вернусь ещё!', author: 'Мария Иванова', type: 'Семейная фотосессия', avatar: '/img/IMG_0626.JPG'}, {text: 'Идеальное место для коммерческой съёмки. Отличный свет, просторное помещение и профессиональная команда. Рекомендую для бизнес-проектов!', author: 'Алексей Петров', type: 'Корпоративная съёмка', avatar: '/img/IMG_0625.JPG'}, {text: 'Очень довольна результатом! Помощь в создании образа, профессиональный подход и душевная атмосфера. Спасибо за прекрасные фотографии!', author: 'Елена Смирнова', type: 'Портретная съёмка', avatar: '/img/IMG_0624.JPG'}]
+                each review in reviews
+                    +review-card(review)
+block scripts
+    script.
+        class HeroSlider {
+            constructor() {
+                this.slides = document.querySelectorAll('.hero-slide');
+                this.indicatorsContainer = document.querySelector('.slide-indicators');
+                this.currentSlide = 0;
+                this.slideInterval = null;
+                this.slideDuration = 1500;
+                this.createIndicators();
+                this.init();
+                this.startAutoSlide();
+            }
+            createIndicators() {
+                this.indicatorsContainer.innerHTML = '';
+                this.slides.forEach((_, index) => {
+                    const indicator = document.createElement('div');
+                    indicator.className = `slide-indicator ${index === 0 ? 'active' : ''}`;
+                    indicator.setAttribute('data-slide', index);
+                    this.indicatorsContainer.appendChild(indicator);
+                });
+                this.indicators = document.querySelectorAll('.slide-indicator');
+            }
+            init() {
+                this.indicators.forEach((indicator, index) => {
+                    indicator.addEventListener('click', () => {
+                        this.goToSlide(index);
+                    });
+                });   
+                const heroSection = document.querySelector('.hero-section');
+                heroSection.addEventListener('mouseenter', () => {
+                    this.stopAutoSlide();
+                });
+                heroSection.addEventListener('mouseleave', () => {
+                    this.startAutoSlide();
+                });
+            }
+            goToSlide(index) {
+                this.slides[this.currentSlide].classList.remove('active');
+                this.indicators[this.currentSlide].classList.remove('active');
+                this.currentSlide = index;
+                this.slides[this.currentSlide].classList.add('active');
+                this.indicators[this.currentSlide].classList.add('active');
+            }
+            nextSlide() {
+                let nextIndex = (this.currentSlide + 1) % this.slides.length;
+                this.goToSlide(nextIndex);
+            }
+            startAutoSlide() {
+                this.stopAutoSlide();
+                this.slideInterval = setInterval(() => {
+                    this.nextSlide();
+                }, this.slideDuration);
+            }
+            stopAutoSlide() {
+                if (this.slideInterval) {
+                    clearInterval(this.slideInterval);
+                    this.slideInterval = null;
+                }
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            new HeroSlider();
+        });

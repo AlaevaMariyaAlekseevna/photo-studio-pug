@@ -1,0 +1,16 @@
+footer.footer
+    .footer-container
+        .footer-logo
+            img.logo(src="/img/Логотип.svg", alt="Логотип")
+        .footer-section
+            h3.footer-title Политика конфиденциальности
+            p.footer-text
+                a.footer-link(href="#") Политика в области обработки персональных данных
+                br
+                a.footer-link(href="#") Согласие на обработку персональных данных
+        .footer-section
+            h3.footer-title График работы
+            if schedule
+                p.footer-text= schedule
+            else
+                p.footer-text пн-вс 10:00 - 22:00

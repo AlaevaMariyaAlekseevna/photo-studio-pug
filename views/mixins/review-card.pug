@@ -1,0 +1,9 @@
+mixin review-card(review)
+    .col-md-4
+        .review-card
+            .review-text= review.text
+            .review-author
+                img.author-avatar(src=review.avatar, alt=review.author)
+                .author-info
+                    h5= review.author
+                    p= review.type
