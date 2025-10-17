@@ -1,0 +1,90 @@
+extends layout
+block content
+    main
+        .container
+            .contacts-section
+                .contact-info
+                    .row
+                        - const contacts = [['geo-alt', 'Адрес студии', address], ['telephone', 'Телефон', phone], ['envelope', 'Электронная почта', email]]
+                        each contact in contacts
+                            .col-md-4
+                                .contact-item.text-center
+                                    .contact-icon
+                                        i(class=`bi bi-${contact[0]}`)
+                                    h3.contact-title= contact[1]
+                                    p.contact-text= contact[2]
+                    .row.mt-4
+                        .col-md-6
+                            .contact-item.text-center
+                                .contact-icon
+                                    i.bi.bi-clock
+                                h3.contact-title График работы
+                                p.contact-text
+                                    | Понедельник - Пятница: 10:00 - 22:00
+                                    br
+                                    | Суббота - Воскресенье: 11:00 - 20:00
+                        .col-md-6
+                            .contact-item.text-center
+                                .contact-icon
+                                    i.bi.bi-share
+                                h3.contact-title Социальные сети
+                                .social-links.justify-content-center
+                                    each social in [['instagram', 'Instagram'], ['vk', 'VK'], ['telegram', 'Telegram'], ['youtube', 'YouTube']]
+                                        a.social-link(href="#")
+                                            i(class=`bi bi-${social[0]}`)
+                .photographers-section
+                    h1.section-title Наша команда
+                    .row
+                        each photographer in photographers
+                            .col-lg-6
+                                .photographer-card
+                                    .photographer-header(onclick=`toggleDetails('${photographer.id}')`)
+                                        h3.photographer-name= photographer.name
+                                        button.expand-btn Развернуть ▼
+                                    .photographer-details(id=`${photographer.id}-details`)
+                                        .detail-item
+                                            i.bi.bi-telephone.detail-icon
+                                            span.detail-text= photographer.phone
+                                        .detail-item
+                                            i.bi.bi-envelope.detail-icon
+                                            span.detail-text= photographer.email
+                                        .detail-item
+                                            i.bi.bi-camera.detail-icon
+                                            span.detail-text Опыт работы: #{photographer.experience}
+                                        .specialties
+                                            each specialty in photographer.specialties
+                                                span.specialty-tag= specialt
+                .accordion-section
+                    h2.section-title Часто задаваемые вопросы
+                    .accordion.accordion-custom#faqAccordion
+                        - const faqItems = [{question: 'Как забронировать фотосессию?', answer: 'Для бронирования фотосессии свяжитесь с нами по телефону, электронной почте или через социальные сети. Мы обсудим детали, выберем удобную дату и время, а также подберем подходящий пакет услуг.'}, {question: 'Сколько времени занимает обработка фотографий?', answer: 'Время обработки зависит от объема работы и выбранного пакета услуг. Обычно обработка занимает от 7 до 14 дней. Срочная обработка возможна за дополнительную плату.'}, {question: 'Можно ли провести съемку на выезде?', answer: 'Да, мы предоставляем услуги выездной фотосъемки. Стоимость зависит от локации, времени съемки и необходимого оборудования. Подробности уточняйте у нашего менеджера.'}, {question: 'Что включено в стоимость фотосессии?', answer: 'В стоимость входит работа фотографа, использование студии и оборудования, базовая ретушь фотографий. Дополнительные услуги (визажист, стилист, расширенная ретушь) оплачиваются отдельно.'}]
+                        each item, index in faqItems
+                            .accordion-item
+                                h2.accordion-header(id=`heading${index}`)
+                                    button.accordion-button(
+                                        type="button",
+                                        data-bs-toggle="collapse",
+                                        data-bs-target=`#collapse${index}`,
+                                        aria-expanded=index === 0 ? 'true' : 'false',
+                                        aria-controls=`collapse${index}`
+                                    )= item.question
+                                .accordion-collapse.collapse(
+                                    id=`collapse${index}`,
+                                    class=index === 0 ? 'show' : '',
+                                    aria-labelledby=`heading${index}`,
+                                    data-bs-parent="#faqAccordion"
+                                )
+                                    .accordion-body= item.answer
+block scripts
+    script.
+        function toggleDetails(photographerId) {
+            const details = document.getElementById(photographerId + '-details');
+            const button = event.currentTarget.querySelector('.expand-btn')
+            if (details.classList.contains('show')) {
+                details.classList.remove('show');
+                button.textContent = 'Развернуть ▼';
+            } else {
+                details.classList.add('show');
+                button.textContent = 'Свернуть ▲';
+            }
+        }

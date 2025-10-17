@@ -1,0 +1,10 @@
+mixin review-card(review)
+    .review-card
+        .review-card__content
+            p.review-card__text= review.text
+            .review-card__author
+                .review-card__avatar
+                    img(src=review.avatar alt=review.author)
+                .review-card__info
+                    h4.review-card__name= review.author
+                    span.review-card__type= review.type

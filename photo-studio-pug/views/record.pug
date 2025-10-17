@@ -1,0 +1,79 @@
+extends layout
+block content
+    main
+        section.record-section
+            .container
+                .row.justify-content-center
+                    .col-lg-8
+                        .record-form.fade-in
+                            h1.section-title.text-center.mb-4(style="color:black;") Забронировать съёмку
+                            p.text-center.mb-5.text Заполните форму ниже, и мы свяжемся с вами для подтверждения даты и времени съёмк              
+                            form#bookingForm
+                                .row
+                                    .col-md-6
+                                        .form-group
+                                            label.form-label Ваше имя *
+                                            input.form-control(type="text", required, placeholder="Иван Иванов")
+                                    .col-md-6
+                                        .form-group
+                                            label.form-label Телефон *
+                                            input.form-control(type="tel", required, placeholder="+7 (999) 123-45-67")
+                                .form-group
+                                    label.form-label Email
+                                    input.form-control(type="email", placeholder="example@mail.ru")
+                                .row
+                                    .col-md-6
+                                        .form-group
+                                            label.form-label Желаемая дата *
+                                            input.form-control(type="date", require)
+                                    .col-md-6
+                                        .form-group
+                                            label.form-label Время *
+                                            select.form-control(required)
+                                                option(value="") Выберите время
+                                                - const times = ['10:00 - 12:00', '12:00 - 14:00', '14:00 - 16:00', '16:00 - 18:00', '18:00 - 20:00', '20:00 - 22:00']
+                                                each time in times
+                                                    option= time
+                                .form-group
+                                    label.form-label Тип съёмки *
+                                    select.form-control(required)
+                                        option(value="") Выберите тип съёмки
+                                        - const shootTypes = ['Портретная', 'Семейная', 'Свадебная', 'Предметная', 'Фэшн', 'Коммерческая', 'Love Story', 'Детская', 'Другое']
+                                        each type in shootTypes
+                                            option= type
+                                .form-group
+                                    label.form-label Выбор фотографа
+                                    select.form-control
+                                        option(value="") Любой доступный фотограф
+                                        each photographer in photographers
+                                            option= photographer.name
+                                .form-group
+                                    label.form-label Дополнительные пожелания
+                                    textarea.form-control(rows="4", placeholder="Расскажите о ваших идеях, предпочтениях по стилю, особых пожеланиях...")
+                                .form-group.form-check
+                                    input.form-check-input(type="checkbox", id="privacyCheck", required)
+                                    label.form-check-label(for="privacyCheck")
+                                        | Я согласен с 
+                                        a.text-decoration-none(href="#") политикой конфиденциальности
+                                        |  *
+                                button.btn.btn-submit.mt-4(type="submit")
+                                    i.bi.bi-calendar-check.me-2
+                                    | Забронировать съёмку
+block scripts
+    script.
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="bi bi-check-circle me-2"></i>Заявка отправлена!';
+            submitBtn.disabled = true;
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                this.reset();
+                alert('Спасибо! Ваша заявка принята. Мы свяжемся с вами в течение 30 минут для подтверждения деталей съёмки.');
+            }, 2000);
+        });
+        const dateInput = document.querySelector('input[type="date"]');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.min = today;

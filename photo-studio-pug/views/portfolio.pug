@@ -1,0 +1,49 @@
+extends layout
+block content
+    main.container
+        section.portfolio
+            .portfolio-filters
+                - const filters = [['all', 'Все работы'], ['portrait', 'Портреты'], ['family', 'Семейные'], ['wedding', 'Свадьбы'], ['commercial', 'Коммерческие']]
+                each filter in filters
+                    button.filter-btn(
+                        class=filter[0] === 'all' ? 'active' : '',
+                        data-filter=filter[0]
+                    )= filter[1]
+            .row
+                - const portfolioItems = [{category: 'portrait', name: 'Иван Иванов', type: 'Портретная съёмка', image: 'IMG_0627.JPG'}, {category: 'family', name: 'Анна Смирнова', type: 'Семейная съёмка', image: 'IMG_0628.JPG'}, {category: 'wedding', name: 'Павел Васильев', type: 'Свадебная съёмка', image: 'IMG_0629.JPG'}]
+                each item in portfolioItems
+                    .col-md-6.col-lg-4
+                        .portfolio-item(data-category=item.category)
+                            .portfolio-image
+                                img(src=`/img/${item.image}`, alt=item.type, loading="lazy")
+                            .portfolio-info
+                                h3= item.name
+                                p= item.type
+block scripts
+    script.
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const portfolioItems = document.querySelectorAll('.portfolio-item'); 
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filterValue = this.getAttribute('data-filter');
+                    portfolioItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateY(0)';
+                            }, 100);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });

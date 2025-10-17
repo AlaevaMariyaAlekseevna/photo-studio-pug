@@ -1,0 +1,38 @@
+nav.navbar.navbar-expand-lg.navbar-light.navbar-custom
+    .container
+        button.navbar-toggler(
+            type="button",
+            data-bs-toggle="collapse",
+            data-bs-target="#navbarNav",
+            aria-controls="navbarNav",
+            aria-expanded="false",
+            aria-label="Toggle navigation"
+        )
+            span.navbar-toggler-icon
+        .collapse.navbar-collapse.justify-content-center#navbarNav
+            ul.navbar-nav
+                li.nav-item
+                    if title && title.includes('Главная')
+                        a.nav-link.active(href="/") ГЛАВНАЯ
+                    else
+                        a.nav-link(href="/") ГЛАВНАЯ
+                li.nav-item
+                    if title && title.includes('Портфолио')
+                        a.nav-link.active(href="/portfolio") ПОРТФОЛИО
+                    else
+                        a.nav-link(href="/portfolio") ПОРТФОЛИО
+                li.nav-item
+                    if title && title.includes('Услуги')
+                        a.nav-link.active(href="/services") УСЛУГИ
+                    else
+                        a.nav-link(href="/services") УСЛУГИ
+                li.nav-item
+                    if title && title.includes('Контакты')
+                        a.nav-link.active(href="/contacts") КОНТАКТЫ
+                    else
+                        a.nav-link(href="/contacts") КОНТАКТ
+                li.nav-item
+                    if title && title.includes('Запись')
+                        a.nav-link.active(href="/record") ЗАПИСЬ
+                    else
+                        a.nav-link(href="/record") ЗАПИСЬ

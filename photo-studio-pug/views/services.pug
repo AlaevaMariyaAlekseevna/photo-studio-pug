@@ -1,0 +1,10 @@
+extends layout
+include mixins/service-card
+block content
+    .container
+        h1.section-title Наши услуги
+        p.text-center.mb-5 Профессиональная фотосъемка для любых мероприятий и проектов
+        .row.g-4
+            each service, index in services
+                +service-card(service, index)
+                
